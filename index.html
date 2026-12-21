@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EESY Dev | Make it EESY</title>
-<meta name="description" content="EESY Dev telefon için uygulama ve oyun geliştirir. Zikirmatik, Sajda, Fişçi ve Çiğ Köfte Ustası Google Play'de yayında; Teklif90 ve Garajım yakında.">
+<meta name="description" content="EESY Dev — Unity ile özgün mobil oyunlar, Flutter ile sade uygulamalar. Çiğ Köfte Ustası, 3D Tesbih ve Zikirmatik, Sajda ve Fişçi Google Play'de yayında; Haircut Empire aktif geliştirmede.">
 <meta name="author" content="EESY Dev">
 <meta name="theme-color" content="#F8FAFC">
 <link rel="canonical" href="https://emirsalih-dev.github.io/eesydev.github.io/">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="EESY Dev | Make it EESY">
-<meta property="og:description" content="EESY Dev telefon için uygulama ve oyun geliştirir. Zikirmatik, Sajda, Fişçi ve Çiğ Köfte Ustası Google Play'de yayında; Teklif90 ve Garajım yakında.">
+<meta property="og:description" content="EESY Dev — Unity ile özgün mobil oyunlar, Flutter ile sade uygulamalar. Çiğ Köfte Ustası, 3D Tesbih ve Zikirmatik, Sajda ve Fişçi Google Play'de yayında; Haircut Empire aktif geliştirmede.">
 <meta property="og:image" content="https://emirsalih-dev.github.io/eesydev.github.io/icons/og-image.png">
 <meta property="og:url" content="https://emirsalih-dev.github.io/eesydev.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,8 +24,11 @@
   "url": "https://emirsalih-dev.github.io/eesydev.github.io/",
   "email": "mailto:eesydev@gmail.com",
   "sameAs": [
+    "https://www.linkedin.com/in/emirsalihyazici",
     "https://github.com/emirsalih-dev",
-    "https://instagram.com/eesydev"
+    "https://instagram.com/eesydev",
+    "https://www.instagram.com/cigkofteustasi.game/",
+    "https://www.tiktok.com/@cigkofteustasi.game"
   ]
 }
 </script>
@@ -142,6 +145,7 @@
   .pulse-chip strong { color: var(--navy); }
   .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--live); }
   .pulse-dot.cy { background: var(--cyan); }
+  .pulse-dot.active { background: var(--cyan); box-shadow: 0 0 0 4px rgba(0, 181, 205, .2); }
 
   .mark { width: 100%; max-width: 540px; justify-self: end; }
   .mark svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -164,6 +168,12 @@
     overflow: hidden;
   }
   .panel h3 { margin: 0 0 12px; font: 700 clamp(2rem, 4vw, 3rem)/1 var(--display); font-stretch: 85%; letter-spacing: -0.02em; color: #fff; }
+  .panel-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .panel-tag {
+    font-size: .78rem; font-weight: 600; color: #BAE6FD;
+    background: rgba(0, 181, 205, .14); border: 1px solid rgba(0, 181, 205, .32);
+    padding: 4px 10px; border-radius: 999px;
+  }
   .panel p { margin: 0 0 22px; max-width: 29rem; color: #C5D4F0; }
   .panel .state { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: #fff; margin-bottom: 22px; }
   .panel .state i { width: 10px; height: 10px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 5px rgba(0, 181, 205, .25); }
@@ -329,6 +339,16 @@
   .lab-head { display: flex; align-items: center; gap: 14px; }
   .lab-thumb { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; border: 1px solid var(--line); flex: none; }
   .lab-badge { display: inline-block; font-size: .78rem; font-weight: 700; color: var(--navy); background: var(--tint); padding: 4px 10px; border-radius: 999px; margin-bottom: 6px; }
+  .lab-badge-active { display: inline-flex; align-items: center; gap: 7px; background: rgba(0, 181, 205, .16); color: var(--navy); border: 1px solid rgba(0, 181, 205, .4); }
+  .lab-badge-active i { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 3px rgba(0, 181, 205, .25); }
+  .lab-subhead {
+    margin: 34px 0 14px;
+    font: 700 1.05rem/1.2 var(--display); letter-spacing: .01em; color: var(--muted);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .lab-subhead::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .lab-card-active { border-color: rgba(0, 181, 205, .45); background: linear-gradient(180deg, #FFFFFF 0%, #F2FBFD 100%); }
+  .lab-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .lab-card h3 { margin: 0; font: 700 1.35rem/1.2 var(--display); color: var(--navy); }
   .lab-card p { margin: 0; color: var(--muted); font-size: .96rem; }
   .lab-link { align-self: flex-start; font-weight: 600; color: var(--navy); text-decoration: none; border-bottom: 2px solid var(--cyan); padding-bottom: 2px; }
@@ -438,6 +458,7 @@
   <symbol id="ic-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
   <symbol id="ic-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
   <symbol id="ic-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="ic-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
 </svg>
 
 <header class="bar">
@@ -447,6 +468,7 @@
       <span>EESY Dev</span>
     </a>
     <nav class="nav" aria-label="Ana menü">
+      <a href="#oyun" data-i18n="navGames">Oyunlar</a>
       <a href="#uygulamalar" data-i18n="navApps">Uygulamalar</a>
       <a href="#sajda-harita" data-i18n="navMap">Sajda Harita</a>
       <a href="#lab">Lab</a>
@@ -462,10 +484,10 @@
     <div class="wrap">
       <div>
         <h1><span class="small">Make it</span><span class="grad">EESY.</span></h1>
-        <p class="lede" data-i18n="heroLede">Telefon için uygulama ve oyun geliştiriyoruz. Her uygulama tek bir işi sade ve hızlı yapmaya çalışır.</p>
+        <p class="lede" data-i18n="heroLede">Unity ile özgün mobil oyunlar, Flutter ile sade ve hızlı uygulamalar geliştiriyoruz.</p>
         <div class="cta">
-          <a class="btn" href="#uygulamalar">
-            <span data-i18n="heroBtn">Uygulamalara bak</span>
+          <a class="btn" href="#oyun">
+            <span data-i18n="heroBtn">Oyun ve uygulamalara bak</span>
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v11M3 8.5 8 13.5 13 8.5"/></svg>
           </a>
           <a class="plain" href="#iletisim" style="color:var(--navy);font-weight:600;">eesydev@gmail.com</a>
@@ -473,7 +495,7 @@
         <div class="pulse-strip" aria-label="Stüdyo durumu">
           <span class="pulse-chip"><i class="pulse-dot"></i><strong id="liveAppCount">4</strong> <span data-i18n="pulseLive">Google Play'de yayında</span></span>
           <span class="pulse-chip"><i class="pulse-dot cy"></i><strong id="sajdaTotal">23.443</strong> <span data-i18n="pulseOsm">Sajda ibadet noktası</span></span>
-          <span class="pulse-chip"><strong data-i18n="pulseFocus">Odakta:</strong> Teklif90 &amp; Garajım</span>
+          <span class="pulse-chip"><i class="pulse-dot active"></i><strong data-i18n="pulseFocus">Aktif geliştirme:</strong> Haircut Empire &amp; SMS Kalkan</span>
         </div>
       </div>
 
@@ -497,6 +519,11 @@
       <div class="panel">
         <div>
           <h3>Çiğ Köfte Ustası</h3>
+          <div class="panel-tags">
+            <span class="panel-tag">Unity 6 · C#</span>
+            <span class="panel-tag">AdMob + UMP · IAP</span>
+            <span class="panel-tag">635 EditMode Test</span>
+          </div>
           <p data-i18n="ckDesc">Dükkânına ad ver, kepengi aç. Hamuru yoğur, köfteyi sık, dürümü sar; rengârenk müşterilere yetiş, bahşişleri topla ve tezgâhını büyüt.</p>
           <div class="state"><i></i><span data-i18n="ckState">Google Play'de yayında</span></div>
           <div class="panel-actions">
@@ -521,7 +548,7 @@
                 <span>🌯 <b id="mgWraps">0</b></span>
                 <span>💸 <b id="mgTips">0</b> ₺</span>
               </div>
-              <button type="button" class="mg-close" id="closeMiniGame">Görsele dön</button>
+              <button type="button" class="mg-close" id="closeMiniGame" data-i18n="mgClose">Görsele dön</button>
             </div>
             <div class="mg-stage" id="mgStage">
               <div class="durum-board" id="durumBoard" aria-hidden="true">
@@ -532,7 +559,7 @@
             <div class="mg-bar"><i id="mgBarFill"></i></div>
             <div class="mg-foot">
               <span id="mgHint">Her SAR'a basınca dürüm sarılıp fırlar!</span>
-              <button type="button" class="mg-close" id="mgRestart">Sıfırla</button>
+              <button type="button" class="mg-close" id="mgRestart" data-i18n="mgRestart">Sıfırla</button>
             </div>
           </div>
         </div>
@@ -552,7 +579,7 @@
           <img class="app-ico" src="icons/app-zikirmatik.png" alt="Zikirmatik simgesi" width="84" height="84" loading="lazy" decoding="async">
           <div>
             <h3>Zikirmatik: Dijital Tesbih</h3>
-            <p data-i18n="appZikir">Gerçek tesbih hissi veren boncuk şeridi, hızlı zikir sayacı, namaz vakitleri ve kaza namazı takibi.</p>
+            <p data-i18n="appZikir">Blender ile modellenmiş 33 boncuklu gerçekçi 3D tesbih, hızlı zikir sayacı, 81 il namaz vakitleri ve Firebase lider tablosu.</p>
           </div>
           <span class="status st-live"><i></i><span data-i18n="stLive">Yayında</span></span>
           <div class="act">
@@ -612,7 +639,7 @@
         <div class="map-canvas-wrap">
           <canvas id="sajdaCanvas" width="640" height="400"></canvas>
           <div class="map-tip">
-            <span id="mapHoverName">Bir noktanın üzerine gel veya tıkla</span>
+            <span id="mapHoverName" data-i18n="mapHoverDefault">Bir noktanın üzerine gel veya dokun</span>
             <b id="mapHoverCoord">—</b>
           </div>
         </div>
@@ -624,23 +651,73 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>EESY Lab</h2>
-        <p data-i18n="labSub">Şu an geliştirilen uygulamalar, arayüz konseptleri ve yan deneyler.</p>
+        <p data-i18n="labSub">Aktif geliştirilen projeler, önceki prototipler ve arayüz konseptleri.</p>
       </div>
+
+      <h3 class="lab-subhead" data-i18n="labActiveHead">Aktif Geliştirmede</h3>
       <div class="lab-grid">
+        <article class="lab-card lab-card-active">
+          <div>
+            <div class="lab-head">
+              <img class="lab-thumb" src="icons/app-haircut.png" alt="Haircut Empire simgesi" width="56" height="56" loading="lazy">
+              <div>
+                <span class="lab-badge lab-badge-active"><i></i><span data-i18n="labActiveHaircut">Aktif Geliştirmede · Unity 6</span></span>
+                <h3>Haircut Empire (Berber Soyu)</h3>
+              </div>
+            </div>
+            <p style="margin-top:12px;" data-i18n="labHaircutDesc">Taş Devri'nden günümüze uzanan 2D berber dükkânı simülasyonu. Sürükle-bırak tezgâh akışı, dokunmatik saç kesme mini oyunu, çağlar arası prestige ilerleyişi ve sürpriz müşteriler.</p>
+          </div>
+          <div class="lab-actions">
+            <a class="lab-link" href="#tester" data-select-tester="Haircut Empire (Berber Soyu)" data-i18n="labTester">Tester ol &rarr;</a>
+            <a class="lab-link" href="haircut-empire/privacy.html" data-i18n="labPrivacy">Gizlilik politikası &rarr;</a>
+          </div>
+        </article>
+
+        <article class="lab-card lab-card-active">
+          <div>
+            <div class="lab-head">
+              <div>
+                <span class="lab-badge lab-badge-active"><i></i><span data-i18n="labActiveSms">Bitirme Projesi · Flutter + Kotlin</span></span>
+                <h3 data-i18n="labSmsTitle">SMS Kalkan — Türkçe SMS Dolandırıcılık Tespiti</h3>
+              </div>
+            </div>
+            <p style="margin-top:12px;" data-i18n="labSmsDesc">Atatürk Üniversitesi Bilgisayar Mühendisliği bitirme projesi. Cihaz üstü makine öğrenmesi (TFLite/ONNX) ile Türkçe SMS oltalama tespiti ve arama güvenliği.</p>
+          </div>
+          <div class="lab-actions">
+            <a class="lab-link" href="#tester" data-select-tester="SMS Kalkan (Test)" data-i18n="labTester">Tester ol &rarr;</a>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="lab-subhead" data-i18n="labArchiveHead">Arşiv &amp; Prototipler</h3>
+      <div class="lab-grid">
+        <article class="lab-card">
+          <div>
+            <div class="lab-head">
+              <img class="lab-thumb" src="icons/paintblank.jpg" alt="Paint Blank görseli" width="56" height="56" loading="lazy">
+              <div>
+                <span class="lab-badge" data-i18n="labProtoUnity">Prototip · Unity 6</span>
+                <h3>Paint Blank</h3>
+              </div>
+            </div>
+            <p style="margin-top:12px;" data-i18n="labPaint">Photon Fusion çevrimiçi çok oyunculu kamuflaj boyama prototipi; CIEDE2000 + SSIM puanlama ve 1.194 EditMode testi.</p>
+          </div>
+          <a class="lab-link" href="paintblank/privacy.html" data-i18n="labPrivacy">Gizlilik politikası &rarr;</a>
+        </article>
+
         <article class="lab-card">
           <div>
             <div class="lab-head">
               <img class="lab-thumb" src="icons/app-teklif90.png" alt="Teklif90 simgesi" width="56" height="56" loading="lazy">
               <div>
-                <span class="lab-badge" data-i18n="labBuilding">Yapım Aşamasında</span>
+                <span class="lab-badge" data-i18n="labProtoFlutter">Prototip · Flutter</span>
                 <h3>Teklif90</h3>
               </div>
             </div>
-            <p style="margin-top:12px;" data-i18n="appTeklif">Esnaf için sesle teklif hazırlama. Ustan işi anlatır, uygulama teklifi yazar ve WhatsApp'tan müşteriye yollar.</p>
+            <p style="margin-top:12px;" data-i18n="appTeklif">Esnaf için sesle teklif hazırlama prototipi. Usta işi anlatır, uygulama teklifi yazar ve WhatsApp'tan müşteriye yollar.</p>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div class="lab-actions">
             <button type="button" class="demo-btn" data-open-demo="teklif90" data-i18n="tryProto">Prototipi Dene</button>
-            <a class="lab-link" href="#tester" data-i18n="labTester">Tester ol &rarr;</a>
           </div>
         </article>
 
@@ -649,15 +726,14 @@
             <div class="lab-head">
               <img class="lab-thumb" src="icons/app-garajim.png" alt="Garajım simgesi" width="56" height="56" loading="lazy">
               <div>
-                <span class="lab-badge" data-i18n="labBuilding">Yapım Aşamasında</span>
+                <span class="lab-badge" data-i18n="labProtoFlutter">Prototip · Flutter</span>
                 <h3>Garajım</h3>
               </div>
             </div>
-            <p style="margin-top:12px;" data-i18n="appGaraj">Bakım, muayene ve sigorta tarihlerini kilometre ve takvime göre hatırlatır. Yakıt kayıtlarından tüketimi hesaplar.</p>
+            <p style="margin-top:12px;" data-i18n="appGaraj">Bakım, muayene ve sigorta tarihlerini kilometre ve takvime göre hatırlatan çevrimdışı araç takip prototipi.</p>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+          <div class="lab-actions">
             <button type="button" class="demo-btn" data-open-demo="garajim" data-i18n="tryProto">Prototipi Dene</button>
-            <a class="lab-link" href="#tester" data-i18n="labTester">Tester ol &rarr;</a>
           </div>
         </article>
 
@@ -665,27 +741,13 @@
           <div>
             <div class="lab-head">
               <div>
-                <span class="lab-badge">UI / UX Konsept</span>
+                <span class="lab-badge" data-i18n="labUiConcept">UI / UX Konsept</span>
                 <h3>GSB Yurt &amp; Kredi Ödemeleri</h3>
               </div>
             </div>
             <p style="margin-top:12px;" data-i18n="labKyk">Mobil öncelikli KYK ödeme ekranı yeniden tasarımı. Hızlı borç özeti, kart seçimi ve erişilebilir tipografi odaklı statik konsept.</p>
           </div>
           <a class="lab-link" href="kyk-konsept/index.html" target="_blank" rel="noopener" data-i18n="labOpen">Konsepti aç &rarr;</a>
-        </article>
-
-        <article class="lab-card">
-          <div>
-            <div class="lab-head">
-              <img class="lab-thumb" src="icons/paintblank.jpg" alt="Paint Blank görseli" width="56" height="56" loading="lazy">
-              <div>
-                <span class="lab-badge">Deneysel Oyun</span>
-                <h3>Paint Blank</h3>
-              </div>
-            </div>
-            <p style="margin-top:12px;" data-i18n="labPaint">Boş alanları boyama mekaniği üzerine kurulu sade mobil oyun deneyi. Gizlilik sayfası yayında, mağaza sayfası hazırlıkta.</p>
-          </div>
-          <a class="lab-link" href="paintblank/privacy.html" data-i18n="labPrivacy">Gizlilik politikası &rarr;</a>
         </article>
       </div>
     </div>
@@ -701,10 +763,10 @@
           <label>
             <span data-i18n="tfApp">Denemek istediğin uygulama</span>
             <select id="tfApp">
-              <option value="Teklif90">Teklif90</option>
-              <option value="Garajım">Garajım</option>
-              <option value="Paint Blank">Paint Blank</option>
+              <option value="Haircut Empire (Berber Soyu)">Haircut Empire (Berber Soyu)</option>
+              <option value="Çiğ Köfte Ustası (Beta)">Çiğ Köfte Ustası (Beta)</option>
               <option value="Sajda (Beta)">Sajda (Beta)</option>
+              <option value="SMS Kalkan (Test)">SMS Kalkan (Test)</option>
             </select>
           </label>
           <label>
@@ -716,8 +778,8 @@
             <input id="tfDevice" type="text" placeholder="Samsung A54 / Pixel 7">
           </label>
           <div class="tester-form-actions">
-            <a class="btn" id="tfMailto" href="mailto:eesydev@gmail.com?subject=Tester%20ba%C5%9Fvurusu">E-posta uygulamasını aç</a>
-            <button type="button" class="btn-soft" id="tfCopy">Mesajı kopyala</button>
+            <a class="btn" id="tfMailto" href="mailto:eesydev@gmail.com?subject=Tester%20ba%C5%9Fvurusu" data-i18n="tfOpenMail">E-posta uygulamasını aç</a>
+            <button type="button" class="btn-soft" id="tfCopy" data-i18n="tfCopyBtn">Mesajı kopyala</button>
           </div>
           <div class="copy-msg" id="tfFeedback" role="status"></div>
         </form>
@@ -757,6 +819,7 @@
     <div class="cols">
       <div>
         <h4>EESY Dev</h4>
+        <a class="withico" href="https://www.linkedin.com/in/emirsalihyazici" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-linkedin"/></svg>LinkedIn</a>
         <a class="withico" href="https://github.com/emirsalih-dev" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-github"/></svg>GitHub</a>
         <a class="withico" href="https://instagram.com/eesydev" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-instagram"/></svg>Instagram (@eesydev)</a>
         <a class="withico" href="https://www.instagram.com/cigkofteustasi.game/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#ic-instagram"/></svg>Çiğ Köfte Ustası IG</a>
@@ -765,6 +828,7 @@
       <div>
         <h4 data-i18n="footPrivacy">Gizlilik politikaları</h4>
         <a href="cigkofte/privacy.html">Çiğ Köfte Ustası</a>
+        <a href="haircut-empire/privacy.html">Haircut Empire (Berber Soyu)</a>
         <a href="sajda/privacy.html">Sajda</a>
         <a href="teklif90/privacy.html">Teklif90</a>
         <a href="fisci/privacy.html">Fişçi</a>
@@ -778,7 +842,7 @@
         <a href="kyk-konsept/index.html">KYK Ödeme Konsepti</a>
       </div>
     </div>
-    <p class="copy">&copy; 2026 EESY Dev</p>
+    <p class="copy">&copy; 2026 EESY Dev &middot; <a href="https://github.com/emirsalih-dev" target="_blank" rel="noopener">Emir Salih Yazıcı</a></p>
   </div>
 </footer>
 
@@ -835,6 +899,8 @@
   var mgStage = document.getElementById('mgStage');
   var mgState = { wraps: 0, tips: 0, left: 10.0, timer: null, running: false, ended: false };
 
+  var curLang = 'tr';
+
   function resetMiniGame() {
     clearInterval(mgState.timer);
     mgState = { wraps: 0, tips: 0, left: 10.0, timer: null, running: false, ended: false };
@@ -843,8 +909,8 @@
     elTips.textContent = '0';
     elBar.style.width = '100%';
     tapBtn.disabled = false;
-    tapBtn.innerHTML = 'SAR! <small>(Tıkla / Space)</small>';
-    elHint.textContent = 'Her SAR\'a basınca dürüm sarılıp fırlar!';
+    tapBtn.innerHTML = curLang === 'en' ? 'WRAP! <small>(Click / Space)</small>' : 'SAR! <small>(Tıkla / Space)</small>';
+    elHint.textContent = curLang === 'en' ? 'Every WRAP rolls and launches a dürüm!' : 'Her SAR\'a basınca dürüm sarılıp fırlar!';
     durumBoard.querySelectorAll('.durum-fly').forEach(function (el) { el.remove(); });
   }
 
@@ -876,8 +942,12 @@
           clearInterval(mgState.timer);
           mgState.ended = true;
           tapBtn.disabled = true;
-          tapBtn.innerHTML = 'SÜRE DOLDU! (' + mgState.wraps + ' Dürüm)';
-          elHint.textContent = 'Gerçek 3D tezgâh Google Play\'de seni bekliyor.';
+          tapBtn.innerHTML = curLang === 'en'
+            ? 'TIME UP! (' + mgState.wraps + ' Wraps)'
+            : 'SÜRE DOLDU! (' + mgState.wraps + ' Dürüm)';
+          elHint.textContent = curLang === 'en'
+            ? 'The full 3D counter awaits you on Google Play.'
+            : 'Gerçek 3D tezgâh Google Play\'de seni bekliyor.';
         }
       }, 60);
     }
@@ -926,22 +996,33 @@
     } catch (e) {}
   }
 
+  var lastRowCount = 0;
+  function renderMapStats() {
+    if (!lastRowCount) return;
+    mapStats.innerHTML = curLang === 'en'
+      ? '<strong>' + lastRowCount.toLocaleString('en-US') + '</strong> verified spots rendered live in your browser.'
+      : '<strong>' + lastRowCount.toLocaleString('tr-TR') + '</strong> doğrulanan nokta tarayıcıda canlı çizildi.';
+  }
+
   async function loadSajdaCell(cell, label) {
     if (!ctx) return;
     mapTitle.textContent = label;
-    mapStats.textContent = 'Gzip verisi açılıyor…';
+    mapStats.textContent = curLang === 'en' ? 'Decompressing gzip data…' : 'Gzip verisi açılıyor…';
     try {
-      if (typeof DecompressionStream === 'undefined') throw new Error('Tarayıcı DecompressionStream desteklemiyor');
+      if (typeof DecompressionStream === 'undefined') throw new Error(curLang === 'en' ? 'Browser does not support DecompressionStream' : 'Tarayıcı DecompressionStream desteklemiyor');
       var res = await fetch('sajda/osm/v1/' + cell + '.json.gz');
       if (!res.ok) throw new Error('HTTP ' + res.status);
       var ds = new DecompressionStream('gzip');
       var text = await new Response(res.body.pipeThrough(ds)).text();
       var rows = JSON.parse(text);
       drawPoints(rows);
-      mapStats.innerHTML = '<strong>' + rows.length.toLocaleString('tr-TR') + '</strong> doğrulanan nokta tarayıcıda canlı çizildi.';
+      lastRowCount = rows.length;
+      renderMapStats();
     } catch (err) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      mapStats.textContent = 'Canlı veri yüklenemedi (' + err.message + '). Sayfayı yerel sunucu (http://) üzerinden açın.';
+      mapStats.textContent = curLang === 'en'
+        ? 'Live data failed to load (' + err.message + '). Open via http:// server.'
+        : 'Canlı veri yüklenemedi (' + err.message + '). Sayfayı yerel sunucu (http://) üzerinden açın.';
     }
   }
 
@@ -981,12 +1062,14 @@
   }
 
   if (canvas) {
-    canvas.addEventListener('mousemove', function (e) {
+    function inspectCanvasPoint(e) {
       if (!plottedPoints.length) return;
       var rect = canvas.getBoundingClientRect();
-      var mx = (e.clientX - rect.left) * (canvas.width / rect.width);
-      var my = (e.clientY - rect.top) * (canvas.height / rect.height);
-      var best = null, bestD = 196;
+      var clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+      var clientY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
+      var mx = (clientX - rect.left) * (canvas.width / rect.width);
+      var my = (clientY - rect.top) * (canvas.height / rect.height);
+      var best = null, bestD = 324;
       for (var i = 0; i < plottedPoints.length; i++) {
         var dx = plottedPoints[i].x - mx, dy = plottedPoints[i].y - my;
         var d = dx * dx + dy * dy;
@@ -996,7 +1079,10 @@
         hoverName.textContent = best.name;
         hoverCoord.textContent = best.lat.toFixed(4) + ', ' + best.lng.toFixed(4);
       }
-    });
+    }
+    canvas.addEventListener('mousemove', inspectCanvasPoint);
+    canvas.addEventListener('pointerdown', inspectCanvasPoint);
+    canvas.addEventListener('click', inspectCanvasPoint);
     document.querySelectorAll('.city-pill').forEach(function (btn) {
       btn.addEventListener('click', function () {
         document.querySelectorAll('.city-pill').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
@@ -1214,45 +1300,63 @@
   var tfFeedback = document.getElementById('tfFeedback');
 
   function buildTesterBody() {
+    if (curLang === 'en') {
+      return 'Hello,\n\nI would like to join closed testing.\n\n' +
+        'Play Store Gmail: ' + (tfGmail.value.trim() || '(enter here)') + '\n' +
+        'App to test: ' + tfApp.value + '\n' +
+        'Phone model: ' + (tfDevice.value.trim() || '(model)');
+    }
     return 'Merhaba,\n\nTester olmak istiyorum.\n\n' +
       'Play Store Gmail hesabım: ' + (tfGmail.value.trim() || '(buraya yazın)') + '\n' +
       'Denemek istediğim uygulama: ' + tfApp.value + '\n' +
       'Telefon modelim: ' + (tfDevice.value.trim() || '(model)');
   }
   function refreshMailto() {
-    tfMailto.href = 'mailto:eesydev@gmail.com?subject=' + encodeURIComponent('Tester başvurusu: ' + tfApp.value) + '&body=' + encodeURIComponent(buildTesterBody());
+    var subj = (curLang === 'en' ? 'Tester application: ' : 'Tester başvurusu: ') + tfApp.value;
+    tfMailto.href = 'mailto:eesydev@gmail.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(buildTesterBody());
   }
   [tfApp, tfGmail, tfDevice].forEach(function (el) { el.addEventListener('input', refreshMailto); });
   refreshMailto();
+  document.querySelectorAll('[data-select-tester]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      tfApp.value = link.dataset.selectTester;
+      refreshMailto();
+    });
+  });
   tfCopy.addEventListener('click', function () {
     var msg = buildTesterBody();
     if (navigator.clipboard) navigator.clipboard.writeText(msg);
-    tfFeedback.textContent = 'Başvuru metni panoya kopyalandı — eesydev@gmail.com adresine yapıştırabilirsin.';
+    tfFeedback.textContent = curLang === 'en'
+      ? 'Request text copied to clipboard — paste it to eesydev@gmail.com.'
+      : 'Başvuru metni panoya kopyalandı — eesydev@gmail.com adresine yapıştırabilirsin.';
   });
 
   // 7) TR / EN Language Switcher
   var dict = {
     en: {
+      navGames: 'Games',
       navApps: 'Apps',
       navMap: 'Sajda Map',
       navTester: 'Become a Tester',
       navContact: 'Contact',
-      heroLede: 'We build focused mobile apps and games. Each app does one job cleanly and fast.',
-      heroBtn: 'Explore apps',
+      heroLede: 'We build handcrafted Unity mobile games and clean, fast Flutter apps.',
+      heroBtn: 'Explore games & apps',
       pulseLive: 'live on Google Play',
       pulseOsm: 'Sajda prayer spots',
-      pulseFocus: 'In progress:',
+      pulseFocus: 'Currently building:',
       ckDesc: 'Name your shop, open the shutter. Knead, roll and wrap fast for colorful customers, collect tips and grow your counter.',
       ckState: 'Live on Google Play',
       ckPlay: 'Try now',
       ckMiniBtn: 'Play 10s Mini Game',
+      mgClose: 'Back to image',
+      mgRestart: 'Reset',
       appsTitle: 'Apps',
       appsSub: 'Live on Google Play — click "Try Live" to test in your browser.',
-      appZikir: 'Tactile 33-bead strip, fast dhikr counter, prayer times and missed prayer tracker.',
+      appZikir: 'Realistic 33-bead 3D tesbih modeled in Blender, fast dhikr counter, prayer times for 81 provinces, and Firebase leaderboard.',
       appSajda: 'Discover, verify and share mosques and open prayer spots. Community-backed prayer map.',
       appFisci: 'Offline expense tracker that reads receipts from photos with monthly charts.',
-      appTeklif: 'Voice-to-quote tool for tradespeople. Describe the job, send a clean quote on WhatsApp.',
-      appGaraj: 'Tracks maintenance, inspection and insurance dates by mileage and calendar.',
+      appTeklif: 'Voice-to-quote prototype for tradespeople. Describe the job, send a clean quote on WhatsApp.',
+      appGaraj: 'Offline vehicle tracker prototype for maintenance, inspection and insurance dates.',
       stLive: 'Live',
       stSoon: 'Soon',
       tryLive: 'Try Live',
@@ -1262,18 +1366,30 @@
       mapSub: 'Decompresses the real geohash (.json.gz) files in this repo right inside your browser.',
       mapBadge: 'Zero Backend · DecompressionStream',
       mapDesc: 'Pick a city to fetch its sajda/osm/v1/*.json.gz file, gunzip in-browser and plot verified spots.',
-      labSub: 'Apps currently in development, UI concepts, and side experiments.',
-      labBuilding: 'In Development',
+      mapHoverDefault: 'Hover or tap a dot on the map',
+      labSub: 'Active projects in development, past prototypes, and UI concepts.',
+      labActiveHead: 'Currently Building',
+      labArchiveHead: 'Archive & Prototypes',
+      labActiveHaircut: 'In Development · Unity 6',
+      labHaircutDesc: '2D barber-shop management sim spanning from the Stone Age to modern times. Drag-and-drop shop flow, tactile hair-cutting mini-game, era-based prestige, and quirky customer events.',
+      labActiveSms: 'Capstone Project · Flutter + Kotlin',
+      labSmsTitle: 'SMS Kalkan — Turkish SMS Fraud Detection',
+      labSmsDesc: 'Atatürk University Computer Engineering capstone project. On-device ML (TFLite/ONNX) for Turkish SMS phishing detection and call safety.',
+      labProtoUnity: 'Prototype · Unity 6',
+      labProtoFlutter: 'Prototype · Flutter',
+      labUiConcept: 'UI / UX Concept',
       labTester: 'Join test →',
       labKyk: 'Mobile-first redesign concept for GSB dorm & loan payments with accessible typography.',
       labOpen: 'Open concept →',
-      labPaint: 'Minimal puzzle/painting mobile experiment. Privacy policy is live; store release pending.',
+      labPaint: 'Photon Fusion online multiplayer camouflage-painting prototype; CIEDE2000 + SSIM scoring and 1,194 EditMode tests.',
       labPrivacy: 'Privacy policy →',
       testerTitle: 'Want to be a tester?',
       testerDesc: 'Apps are tested on real phones before Google Play release. Fill below to prepare your request in one click.',
       tfApp: 'App you want to test',
       tfGmail: 'Your Play Store Gmail',
       tfDevice: 'Phone model',
+      tfOpenMail: 'Open email app',
+      tfCopyBtn: 'Copy message',
       step1t: 'Fill in your details',
       step1p: 'Choose the app and enter your Play Store Gmail address.',
       step2t: 'We add you to closed testing',
@@ -1287,7 +1403,6 @@
   };
   var orig = {};
   document.querySelectorAll('[data-i18n]').forEach(function (el) { orig[el.dataset.i18n] = el.textContent; });
-  var curLang = 'tr';
   document.getElementById('langBtn').addEventListener('click', function () {
     curLang = curLang === 'tr' ? 'en' : 'tr';
     document.documentElement.lang = curLang;
@@ -1296,6 +1411,11 @@
       var k = el.dataset.i18n;
       el.textContent = curLang === 'en' ? (dict.en[k] || orig[k]) : orig[k];
     });
+    renderMapStats();
+    refreshMailto();
+    if (!mg.hidden && !mgState.running && !mgState.ended) {
+      resetMiniGame();
+    }
   });
 })();
 </script>
