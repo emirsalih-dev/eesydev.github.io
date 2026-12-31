@@ -149,9 +149,16 @@
 
   .mark { width: 100%; max-width: 540px; justify-self: end; }
   .mark svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .pen { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s cubic-bezier(.55, .05, .3, 1) .25s forwards; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  .net { opacity: 0; animation: net .7s ease-in 2.4s forwards; }
+  .mark { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  /* Çizgi, üst üste 8 kalemden oluşur: en incesi topun altında, genişler biraz geriden gelir (--from/--to); uç yumuşakça incelir. */
+  .pen { stroke-dasharray: 1 3; stroke-dashoffset: var(--from); animation: draw 2.3s cubic-bezier(.42, .08, .6, .92) .3s forwards; }
+  @keyframes draw { to { stroke-dashoffset: var(--to); } }
+  /* Son kıvrım: .pen ile eş zamanlı, yalnız son %30'u; .fold'un gizlediği sol kanadı top dönünce açar */
+  .pen-end { stroke-dasharray: .3 3; stroke-dashoffset: var(--from); visibility: hidden; animation: draw 2.3s cubic-bezier(.42, .08, .6, .92) .3s forwards, penEndOn 1ms 1.5s forwards; }
+  @keyframes penEndOn { to { visibility: visible; } }
+  .fold { animation: foldOff 1ms 2.5s forwards; }
+  @keyframes foldOff { to { visibility: hidden; } }
+  .net { opacity: 0; animation: net .35s ease-in 2.5s forwards; }
   @keyframes net { to { opacity: 1; } }
 
   /* ---------- Bölüm başlığı ---------- */
@@ -707,8 +714,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .pen { animation: none; stroke-dashoffset: 0; }
+    .pen, .pen-end { animation: none; stroke-dashoffset: 0; }
     .net { animation: none; opacity: 1; }
+    .mark { cursor: auto; }
     .fs-slip.bas, .sk-pair.acik i, .wg-curl { animation: none; }
   }
 </style>
@@ -762,13 +770,38 @@
       <div class="mark" aria-hidden="true">
         <svg viewBox="0 0 620 430">
           <defs>
+            <path id="penPath" pathLength="1" d="M412 191 L276 191 C238 191 214 164 212 125 C211 85 235 60 275 60 L420 59 C500 59 552 118 552 194 C552 275 495 338 410 338 L290 338 C220 340 170 369 122 369 C85 369 62 345 62 315 C62 265 120 215 190 203 C215 197 235 191 262 191"/>
             <mask id="reveal" maskUnits="userSpaceOnUse" x="-20" y="-20" width="660" height="470">
-              <path class="pen" pathLength="1" fill="none" stroke="#fff" stroke-width="170" stroke-linecap="round" stroke-linejoin="round"
-                d="M215 75 C 260 30, 420 20, 500 60 S 600 180, 550 270 S 400 390, 250 385 S 40 380, 40 300 S 120 215, 200 190 L 330 192 L 450 185"/>
+              <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+                <use class="pen" href="#penPath" stroke-width="60" style="--from:1.0000;--to:0.0000"/>
+                <use class="pen" href="#penPath" stroke-width="67" style="--from:1.0075;--to:0.0075"/>
+                <use class="pen" href="#penPath" stroke-width="74" style="--from:1.0150;--to:0.0150"/>
+                <use class="pen" href="#penPath" stroke-width="81" style="--from:1.0225;--to:0.0225"/>
+                <use class="pen" href="#penPath" stroke-width="87" style="--from:1.0300;--to:0.0300"/>
+                <use class="pen" href="#penPath" stroke-width="94" style="--from:1.0375;--to:0.0375"/>
+                <use class="pen" href="#penPath" stroke-width="101" style="--from:1.0450;--to:0.0450"/>
+                <use class="pen" href="#penPath" stroke-width="108" style="--from:1.0525;--to:0.0525"/>
+              </g>
+              <path class="fold" fill="#000" d="M175 112 C179 138 187 153 194 170 C207 203 228 230.5 262 230.5 L262 246 L140 246 L140 112 Z"/>
+              <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+                <use class="pen-end" href="#penPath" stroke-width="60" style="--from:0.3000;--to:-0.7000"/>
+                <use class="pen-end" href="#penPath" stroke-width="67" style="--from:0.3075;--to:-0.6925"/>
+                <use class="pen-end" href="#penPath" stroke-width="74" style="--from:0.3150;--to:-0.6850"/>
+                <use class="pen-end" href="#penPath" stroke-width="81" style="--from:0.3225;--to:-0.6775"/>
+                <use class="pen-end" href="#penPath" stroke-width="87" style="--from:0.3300;--to:-0.6700"/>
+                <use class="pen-end" href="#penPath" stroke-width="94" style="--from:0.3375;--to:-0.6625"/>
+                <use class="pen-end" href="#penPath" stroke-width="101" style="--from:0.3450;--to:-0.6550"/>
+                <use class="pen-end" href="#penPath" stroke-width="108" style="--from:0.3525;--to:-0.6475"/>
+              </g>
               <rect class="net" x="-20" y="-20" width="660" height="470" fill="#fff"/>
             </mask>
+            <radialGradient id="ballFill" cx=".35" cy=".3" r=".8">
+              <stop offset="0" stop-color="#B8FAF4"/><stop offset=".4" stop-color="#00B5CD"/><stop offset="1" stop-color="#022B69"/>
+            </radialGradient>
           </defs>
           <image id="logoImg" href="icons/eesy-logo.png" width="620" height="430" mask="url(#reveal)"/>
+          <path id="logoTrack" fill="none" d="M272 125 L412 125 A66.5 66.5 0 0 1 412 258 L250 258 C195 258 162 284 131 305"/>
+          <circle id="logoBall" r="1" fill="url(#ballFill)" visibility="hidden"/>
         </svg>
       </div>
     </div>
@@ -1237,14 +1270,91 @@
 
 <script>
 (function () {
-  // 1) Hero logo mask reveal
-  var img = document.getElementById('logoImg');
-  var net = document.querySelector('.net');
-  if (img && net) {
-    var done = function () { img.removeAttribute('mask'); };
-    net.addEventListener('animationend', done);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) done();
-  }
+  // 1) Hero logosu: top logoyu tek çizgide çizer, beyaz kanala atlar ve orada yuvarlanır.
+  //    İmleç logoyu (ve yer çekimini) eğer, tıklama topu yukarı fırlatır.
+  (function () {
+    var img = document.getElementById('logoImg');
+    var net = document.querySelector('.net');
+    if (!img || !net) return;
+    var unmask = function () { img.removeAttribute('mask'); };
+    net.addEventListener('animationend', unmask);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { unmask(); return; }
+
+    var mark = document.querySelector('.mark'), svg = mark.querySelector('svg'), hero = document.querySelector('.hero');
+    var pen = document.getElementById('penPath'), tip = document.querySelector('.pen'), track = document.getElementById('logoTrack'), ball = document.getElementById('logoBall');
+    var penLen = pen.getTotalLength(), trackLen = track.getTotalLength();
+    var BIG = 34, SMALL = 19, HOP = .42, GRAVITY = 1400, LAUNCH = 1080;
+    var mode = 'draw', hopT = 0, s = 0, v = 0;
+    var aimX = 0, aimY = 0, tiltX = 0, tiltY = 0, spin = 0, spinV = 0;
+    var raf = 0, last = 0;
+
+    function place(x, y, r, angle, stretch) {
+      ball.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + (angle || 0) + ') scale(' + r * (1 + (stretch || 0)) + ' ' + r * (1 - (stretch || 0)) + ')');
+      ball.setAttribute('visibility', 'visible');
+    }
+
+    function roll(dt) {
+      var a = track.getPointAtLength(Math.max(0, s - 1)), b = track.getPointAtLength(Math.min(trackLen, s + 1));
+      var d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      // .08: düz raflarda top takılmasın, hep cebe doğru süzülsün
+      v += GRAVITY * ((b.x - a.x) / d * tiltX * 1.15 + (b.y - a.y) / d + .08) * dt;
+      v *= Math.exp(-.55 * dt);
+      var drag = 40 * dt;
+      v = Math.abs(v) <= drag ? 0 : v - Math.sign(v) * drag;
+      s += v * dt;
+      if (s < 0 || s > trackLen) {
+        s = s < 0 ? 0 : trackLen;
+        if (Math.abs(v) > 60) spinV += v * .12;
+        v = Math.abs(v) < 60 ? 0 : -v * .42;
+      }
+    }
+
+    function frame(now) {
+      var dt = Math.min(.033, (now - last) / 1000 || .016), p, q;
+      last = now;
+      if (mode === 'draw') {
+        var off = parseFloat(getComputedStyle(tip).strokeDashoffset);
+        p = pen.getPointAtLength((1 - off) * penLen);
+        if (off < 1) place(p.x, p.y, BIG);
+        if (off <= 0) mode = 'hop';
+      } else if (mode === 'hop') {
+        hopT = Math.min(1, hopT + dt / HOP);
+        p = pen.getPointAtLength(penLen); q = track.getPointAtLength(0);
+        place(p.x + (q.x - p.x) * hopT, p.y + (q.y - p.y) * hopT - 260 * hopT * (1 - hopT), BIG + (SMALL - BIG) * hopT);
+        if (hopT === 1) { mode = 'roll'; v = 330; spinV += 40; }
+      } else {
+        for (var i = 0; i < 4; i++) roll(dt / 4);
+        p = track.getPointAtLength(s); q = track.getPointAtLength(Math.min(trackLen, s + 1));
+        var o = track.getPointAtLength(Math.max(0, s - 1));
+        place(p.x, p.y, SMALL, Math.atan2(q.y - o.y, q.x - o.x) * 57.3, Math.min(.07, Math.abs(v) / 9000));
+      }
+
+      var ease = 1 - Math.exp(-7 * dt);
+      tiltX += (aimX - tiltX) * ease; tiltY += (aimY - tiltY) * ease;
+      spinV += (-170 * spin - 11 * spinV) * dt; spin += spinV * dt;
+      svg.style.transform = 'perspective(900px) rotateX(' + (-tiltY * 9).toFixed(2) + 'deg) rotateY(' + (tiltX * 13).toFixed(2) + 'deg) rotate(' + spin.toFixed(2) + 'deg)';
+
+      var still = mode === 'roll' && v === 0 && Math.abs(aimX - tiltX) + Math.abs(aimY - tiltY) < .002 && Math.abs(spin) + Math.abs(spinV) < .02;
+      raf = still ? 0 : requestAnimationFrame(frame);
+    }
+    function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+
+    hero.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var r = mark.getBoundingClientRect();
+      aimX = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width * .6)));
+      aimY = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height * .8)));
+      wake();
+    });
+    hero.addEventListener('pointerleave', function () { aimX = aimY = 0; wake(); });
+    mark.addEventListener('click', function () {
+      if (mode !== 'roll') return;
+      v = s > trackLen / 2 ? -LAUNCH : LAUNCH * .5;
+      spinV += 45;
+      wake();
+    });
+    wake();
+  })();
 
   // 2) Tiny Web Audio click helper (no external audio files)
   var audioCtx = null;
