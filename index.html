@@ -592,6 +592,7 @@
   .lab-card .lab-badge-active i { box-shadow: none; }
   .t-berber { --surface: #2A1A12; --navy: #FFD873; --muted: #E2D0AE; --tint: #46291A; --line: #6B4229; --cyan: #F0A326; background: var(--surface); }
   .t-berber h3 { font: 400 1.35rem/1.25 "Tas Piksel", var(--display); }
+  .t-ahsap { --surface: #1E0F07; --navy: #F5B041; --muted: #E6CFAE; --tint: #3A2110; --line: #5A3719; --cyan: #F5B041; background: var(--surface); }
   .t-paint { --surface: #0B0D22; --navy: #fff; --muted: #C3C7DD; --tint: #262A4C; --line: #2C3158; --cyan: #FF4F9A; padding-bottom: 38px; }
   .t-paint::after { content: ""; position: absolute; inset: auto 0 0; height: 14px; background: linear-gradient(90deg, #F0355C, #FF8A1E 20%, #FFD02E 38%, #35B94A 58%, #1D9BF0 78%, #8A3FE0); }
   .t-teklif { --surface: #F7F5EF; --navy: #1D2933; --muted: #4B5661; --tint: #FFE3CC; --line: #DDD8CA; --cyan: #F26F16; clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%); }
@@ -1048,6 +1049,22 @@
           <div class="lab-actions">
             <a class="lab-link" href="#tester" data-select-tester="Haircut Empire (Berber Soyu)" data-i18n="labTester">Tester ol &rarr;</a>
             <a class="lab-link" href="haircut-empire/privacy.html" data-i18n="labPrivacy">Gizlilik politikası &rarr;</a>
+          </div>
+        </article>
+        <article class="lab-card t-ahsap lab-card-active">
+          <div>
+            <div class="lab-head">
+              <img class="lab-thumb" src="icons/app-ahsap.png" alt="Ahşap Ustası simgesi" width="56" height="56" loading="lazy">
+              <div>
+                <span class="lab-badge lab-badge-active"><i></i><span data-i18n="labActiveHaircut">Aktif Geliştirmede · Unity 6</span></span>
+                <h3 data-i18n="auName">Ahşap Ustası</h3>
+              </div>
+            </div>
+            <p style="margin-top:12px;" data-i18n="labAhsapDesc">Kamp ateşi başında, tek parmakla oynanan 3D ahşap yontma oyunu. Kıvrılan talaşlar, 8 bıçak, 6 atmosfer ve kütükten çıkan 29 figür; süre ve ceza yok.</p>
+          </div>
+          <div class="lab-actions">
+            <a class="lab-link" href="https://play.google.com/store/apps/details?id=com.eesydev.ahsapustasi" target="_blank" rel="noopener" data-i18n="labEarly">Erken erişime katıl &rarr;</a>
+            <a class="lab-link" href="ahsap-ustasi/privacy.html" data-i18n="labPrivacy">Gizlilik politikası &rarr;</a>
           </div>
         </article>
       </div>
@@ -1816,6 +1833,8 @@
       labArchiveHead: 'Archive & Prototypes',
       labActiveHaircut: 'In Development · Unity 6',
       labHaircutDesc: '2D barber-shop management sim spanning from the Stone Age to modern times. Drag-and-drop shop flow, tactile hair-cutting mini-game, era-based prestige, and quirky customer events.',
+      labAhsapDesc: 'One-finger 3D wood-carving game by the campfire. Curling shavings, 8 knives, 6 atmospheres, and 29 figures hidden in the log; no timers, no penalties.',
+      labEarly: 'Join early access →',
       labProtoUnity: 'Prototype · Unity 6',
       labProtoFlutter: 'Prototype · Flutter',
       labUiConcept: 'UI / UX Concept',
